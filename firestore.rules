@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Mỗi tài liệu = điểm 1 người trong 1 tuần, id dạng "<ngày thứ 2>_<uid>"
+    match /weekly/{docId} {
+      // Ai đã đăng nhập đều xem được bảng thi đua
+      allow read: if request.auth != null;
+      // Chỉ được ghi điểm của chính mình
+      allow create, update: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && docId == request.resource.data.weekId + '_' + request.auth.uid;
+      allow delete: if false;
+    }
+  }
+}

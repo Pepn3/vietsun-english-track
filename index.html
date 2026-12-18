@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietSun English Track – Học tiếng Anh theo topic</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Màn hình đăng nhập -->
+  <section id="login-screen" class="login hidden">
+    <div class="login-card">
+      <div class="logo-big">☀️</div>
+      <h1 class="site-name"></h1>
+      <p class="mission">Nâng cấp bản thân · Tự tin thể hiện với khách hàng nước ngoài · Tăng thu nhập</p>
+      <ul class="login-features">
+        <li>✍️ 20 từ mới mỗi tuần theo topic (A1–B1)</li>
+        <li>🧩 Điền từ · Sắp xếp câu · Đúng/Sai</li>
+        <li>🎤 Luyện nói có thu âm và chấm điểm</li>
+        <li>🏆 Bảng thi đua top 3 mỗi tuần</li>
+      </ul>
+      <div id="demo-login" class="hidden">
+        <p class="demo-note">⚙️ Chế độ demo (chưa cấu hình Firebase). Nhập tên để thử:</p>
+        <input id="demo-name" type="text" placeholder="Tên của bạn" maxlength="40" />
+      </div>
+      <button id="btn-login" class="btn-google">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span>Đăng nhập bằng Google</span>
+      </button>
+      <p id="login-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Ứng dụng chính -->
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand" data-go="home">☀️ <span class="site-name"></span></div>
+      <nav>
+        <button data-go="home">🏠 Trang chủ</button>
+        <button data-go="learn">📚 Học bài</button>
+        <button data-go="speaking">🎤 Speaking</button>
+        <button data-go="board">🏆 Thi đua</button>
+      </nav>
+      <div class="user">
+        <img id="user-photo" alt="" />
+        <span id="user-name"></span>
+        <button id="btn-logout" title="Đăng xuất">⎋</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Nâng cấp bản thân – Tự tin thể hiện với khách hàng nước ngoài – Tăng thu nhập</h1>
+      <p>Upgrade yourself · Shine in front of global clients · Grow your income</p>
+    </section>
+
+    <main id="view"></main>
+
+    <footer>Mỗi tuần 20 từ · Thứ 3 học 10 từ · Thứ 6 học 10 từ + Speaking</footer>
+  </div>
+
+  <div id="toast"></div>
+  <div id="loading" class="loading">Đang tải…</div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
